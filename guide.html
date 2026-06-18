@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>labtools Usage Guide</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --panel-2: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.18), transparent 28%),
+        radial-gradient(circle at left 20%, rgba(52, 211, 153, 0.12), transparent 24%),
+        linear-gradient(180deg, #08101f 0%, #0f172a 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    header {
+      padding: 28px;
+      background: rgba(17, 24, 39, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -0.03em;
+    }
+
+    .lede {
+      margin: 0;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin-top: 22px;
+    }
+
+    section {
+      background: rgba(17, 24, 39, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: #f9fafb;
+    }
+
+    p, li { color: #d1d5db; }
+
+    code, pre {
+      font-family: Consolas, Monaco, 'Courier New', monospace;
+      font-size: 0.94rem;
+    }
+
+    pre {
+      margin: 10px 0 0;
+      padding: 14px 16px;
+      overflow: auto;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: #dbeafe;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      font-size: 0.82rem;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 10px;
+    }
+
+    .accent { color: var(--accent); }
+    .accent-2 { color: var(--accent-2); }
+
+    ul { margin: 10px 0 0 20px; padding: 0; }
+
+    .note {
+      border-left: 4px solid var(--accent-2);
+      padding: 12px 14px;
+      background: rgba(52, 211, 153, 0.08);
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">labtools usage guide</div>
+      <h1>Run the labtools CLI from anywhere</h1>
+      <p class="lede">
+        Install the package once, then use the <span class="accent">labtools</span> command to work with FASTA files,
+        contaminants, and microscopy image publishing tasks.
+      </p>
+    </header>
+
+    <div class="grid">
+      <section>
+        <h2>Install</h2>
+        <p>From the project root:</p>
+        <pre>pip install .</pre>
+        <p>For editable development installs:</p>
+        <pre>pip install -e .</pre>
+      </section>
+
+      <section>
+        <h2>Check the CLI</h2>
+        <p>Show the top-level command list:</p>
+        <pre>labtools --help</pre>
+        <p>Each group also has its own help screen, for example:</p>
+        <pre>labtools formats --help</pre>
+      </section>
+
+      <section>
+        <h2>Formats</h2>
+        <div class="tag">FASTA utilities</div>
+        <h3>Count FASTA entries</h3>
+        <pre>labtools formats count input.fasta</pre>
+        <h3>Convert FASTA to TSV</h3>
+        <pre>labtools formats to-tsv input.fasta -o output.tsv</pre>
+      </section>
+
+      <section>
+        <h2>Proteome</h2>
+        <div class="tag">contaminant FASTA utilities</div>
+        <h3>Add contaminants</h3>
+        <pre>labtools proteome add-contaminants input.fasta -c 0602_Universal_Contaminants.fasta</pre>
+        <h3>Reduce contaminants</h3>
+        <pre>labtools proteome reduce-contaminants 0602_Universal_Contaminants.fasta -o filtered_contaminants.fasta</pre>
+      </section>
+
+      <section style="grid-column: 1 / -1;">
+        <h2>Images</h2>
+        <div class="tag">microscopy publishing</div>
+        <p>
+          The image command standardizes image size and can add a scale bar. Run it with an input folder and optional
+          output folder:
+        </p>
+        <pre>labtools images microscopy-publish &lt;input_dir&gt; [&lt;output_dir&gt;] --target-width-cm 8.0 --bar-length-um 10</pre>
+        <p>Useful flags:</p>
+        <ul>
+          <li><code>--recursive</code> process subfolders</li>
+          <li><code>--dry-run</code> show planned outputs without writing files</li>
+          <li><code>--print-config-template</code> print a starter JSON config</li>
+          <li><code>--config path.json</code> load settings from a JSON file</li>
+          <li><code>--fallback-pixel-size-um</code> use a pixel size when image metadata is missing</li>
+        </ul>
+
+        <h3>Scale-bar JSON format</h3>
+        <p>
+          The <code>--bar-lengths-json</code> file must contain a JSON object mapping image names to scale-bar lengths
+          in micrometers. Keys may be the full filename, stem, or full path string.
+        </p>
+        <pre>{
+  "pre6-z7.tif": 10.0,
+  "pre2-z7-insetRGB-2.tif": 5.0,
+  "sample_a": 8.0,
+  "C:/data/images/sample_b.tif": 12.5
+}</pre>
+
+        <h3>Example command with JSON</h3>
+        <pre>labtools images microscopy-publish images output --bar-lengths-json bar_lengths.json --recursive</pre>
+
+        <div class="note">
+          If you see a PATH warning during install, the package still installed. It only means the Scripts directory
+          was not on your PATH yet. You can still run the command with its full path or add that Scripts folder to PATH.
+        </div>
+      </section>
+    </div>
+
+    <p class="footer">
+      Tip: if a command fails, run <code>labtools &lt;group&gt; --help</code> to inspect the exact options available.
+    </p>
+  </div>
+</body>
+</html>

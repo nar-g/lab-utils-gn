@@ -1,0 +1,15 @@
+{
+  "output_dir": "../example_output",
+  "target_width_cm": 8.0,
+  "target_height_cm": null,
+  "bar_length_um": 8.0,
+  "bar_lengths": {
+    "pre6-z7.tif": 10.0,
+    "pre2-z7-insetRGB-2.tif": 5.0
+  },
+  "bar_color": "white",
+  "bar_thickness_ratio": 0.015,
+  "margin_ratio": 0.04,
+  "fallback_pixel_size_um": null,
+  "recursive": false
+}

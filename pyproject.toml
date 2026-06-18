@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labtools"
+version = "0.1.0"
+description = "Utilities for lab file formats, proteomics, and microscopy publishing"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "typer>=0.12",
+  "numpy>=1.26",
+  "Pillow>=10.0",
+  "tifffile>=2024.2.12",
+]
+
+[project.optional-dependencies]
+nd2 = ["nd2>=0.10"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+labtools = "labtools.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+labtools = ["data/*.fasta"]

@@ -1,0 +1,23 @@
+lab-utils-gn/
+│
+├── pyproject.toml
+├── README.md
+├── environment.yml
+│
+├── src/
+│   └── labtools/
+│       ├── __init__.py
+│       ├── proteome/
+│       │   ├── filename1.py
+│       │
+│       ├── images/
+│       │   ├── filename2.py
+│       │
+│       ├── formats/
+│       │   ├── filename3.py
+│       │
+│       └── cli.py
+│
+├── tests/
+│
+└── examples/
